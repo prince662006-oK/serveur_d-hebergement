@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Serveurs d'Hébergement Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --white: #ffffff;
+      --primary: #1a56db;
+      --primary-light: #e8f0fe;
+      --accent: #f59e0b;
+      --accent2: #10b981;
+      --accent3: #ef4444;
+      --accent4: #8b5cf6;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --border: #e2e8f0;
+      --card-shadow: 0 4px 24px rgba(26,86,219,0.08);
+      --radius: 18px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #1a56db 0%, #1e40af 60%, #0f2878 100%);
+      color: white;
+      padding: 70px 40px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -60px;
+      width: 240px; height: 240px;
+      background: rgba(245,158,11,0.15);
+      border-radius: 50%;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fde68a;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .hero h1 span { color: #fbbf24; }
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.82);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 30px;
+    }
+    .hero-dots span {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.3);
+    }
+    .hero-dots span:first-child { background: #fbbf24; width: 24px; border-radius: 4px; }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 50px 24px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .section-sub {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+    }
+    .accent-line {
+      width: 48px; height: 4px;
+      background: var(--primary);
+      border-radius: 2px;
+      margin-bottom: 12px;
+    }
+
+    /* ── DEFINITION CARD ── */
+    .def-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 40px;
+      box-shadow: var(--card-shadow);
+      border-left: 5px solid var(--primary);
+      margin-bottom: 52px;
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+    }
+    .def-icon {
+      font-size: 2.8rem;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    .def-card h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+    .def-card p {
+      color: var(--text-light);
+      line-height: 1.75;
+      font-size: 0.98rem;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 56px;
+    }
+    .step-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s;
+    }
+    .step-card:hover { transform: translateY(-4px); }
+    .step-num {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .step-icon { font-size: 2rem; margin-bottom: 12px; display: block; }
+    .step-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .step-card p { font-size: 0.85rem; color: var(--text-light); line-height: 1.6; }
+
+    /* ── TYPES GRID ── */
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 22px;
+      margin-bottom: 56px;
+    }
+    .type-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 30px 26px;
+      box-shadow: var(--card-shadow);
+      border-top: 4px solid transparent;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .type-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(26,86,219,0.13); }
+    .type-card.c1 { border-top-color: var(--primary); }
+    .type-card.c2 { border-top-color: var(--accent2); }
+    .type-card.c3 { border-top-color: var(--accent); }
+    .type-card.c4 { border-top-color: var(--accent4); }
+    .type-icon { font-size: 2.2rem; margin-bottom: 14px; display: block; }
+    .type-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+    .type-card p { font-size: 0.88rem; color: var(--text-light); line-height: 1.65; margin-bottom: 16px; }
+    .badge-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: 20px;
+      letter-spacing: 0.4px;
+    }
+    .badge.green { background: #d1fae5; color: #065f46; }
+    .badge.blue { background: #dbeafe; color: #1e40af; }
+    .badge.orange { background: #fef3c7; color: #92400e; }
+    .badge.red { background: #fee2e2; color: #991b1b; }
+    .badge.purple { background: #ede9fe; color: #5b21b6; }
+
+    /* ── COMPARISON TABLE ── */
+    .table-wrap {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      margin-bottom: 56px;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    thead tr { background: var(--primary); color: white; }
+    thead th {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 16px 20px;
+      text-align: left;
+      letter-spacing: 0.5px;
+    }
+    tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: var(--primary-light); }
+    tbody td { padding: 14px 20px; font-size: 0.9rem; color: var(--text); }
+    tbody td:first-child { font-weight: 600; font-family: 'Syne', sans-serif; }
+    .star { color: var(--accent); }
+    .check { color: var(--accent2); font-weight: 700; }
+    .cross { color: var(--accent3); font-weight: 700; }
+
+    /* ── POPULAR PROVIDERS ── */
+    .providers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+    .provider-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--card-shadow);
+      text-align: center;
+      transition: transform 0.2s;
+    }
+    .provider-card:hover { transform: translateY(-4px); }
+    .provider-logo { font-size: 2rem; margin-bottom: 10px; display: block; }
+    .provider-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 6px; }
+    .provider-card .price { color: var(--primary); font-weight: 700; font-size: 1.05rem; margin-bottom: 6px; }
+    .provider-card p { font-size: 0.8rem; color: var(--text-light); line-height: 1.5; }
+
+    /* ── TIPS ── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+    .tip-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .tip-num {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .tip-card h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem; margin-bottom: 5px; }
+    .tip-card p { font-size: 0.83rem; color: var(--text-light); line-height: 1.55; }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.7);
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.88rem;
+    }
+    .footer strong { color: white; font-family: 'Syne', sans-serif; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero h1, .hero p, .hero-badge { animation: fadeUp 0.7s ease both; }
+    .hero h1 { animation-delay: 0.1s; }
+    .hero p { animation-delay: 0.2s; }
+
+    @media (max-width: 600px) {
+      .def-card { flex-direction: column; padding: 26px 22px; }
+      thead th, tbody td { padding: 12px 14px; font-size: 0.8rem; }
+      .container { padding: 36px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Formation Simplon · Module Technique</div>
+  <h1>Les Serveurs<br><span>d'Hébergement Web</span></h1>
+  <p>Comprendre comment votre site ou application est rendu accessible au monde entier, 24h/24 et 7j/7.</p>
+  <div class="hero-dots">
+    <span></span><span></span><span></span><span></span>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- DEFINITION -->
+  <div class="accent-line"></div>
+  <div class="section-title">Qu'est-ce qu'un serveur d'hébergement ?</div>
+  <p class="section-sub">La base pour comprendre comment fonctionne le web</p>
+  <div class="def-card">
+    <div class="def-icon">🖥️</div>
+    <div>
+      <h2>Définition</h2>
+      <p>Un <strong>serveur d'hébergement</strong> est un ordinateur puissant, connecté en permanence à Internet, qui stocke les fichiers de votre site web ou application et les rend accessibles à n'importe quel utilisateur dans le monde. Sans hébergement, votre site n'existe que sur votre propre ordinateur et personne d'autre ne peut y accéder.</p>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="accent-line"></div>
+  <div class="section-title">Comment ça fonctionne ?</div>
+  <p class="section-sub">Le parcours d'une requête web en 4 étapes simples</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <span class="step-icon">🧑‍💻</span>
+      <h3>L'utilisateur</h3>
+      <p>Tape une adresse web (URL) dans son navigateur</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <span class="step-icon">🌐</span>
+      <h3>DNS</h3>
+      <p>Le DNS traduit le nom de domaine en adresse IP du serveur</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <span class="step-icon">🖥️</span>
+      <h3>Serveur</h3>
+      <p>Le serveur reçoit la demande et cherche les fichiers correspondants</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <span class="step-icon">📄</span>
+      <h3>Réponse</h3>
+      <p>Le serveur envoie les fichiers HTML/CSS/JS au navigateur qui les affiche</p>
+    </div>
+  </div>
+
+  <!-- TYPES -->
+  <div class="accent-line"></div>
+  <div class="section-title">Les Types d'Hébergement</div>
+  <p class="section-sub">Chaque type répond à des besoins différents selon la taille du projet</p>
+  <div class="types-grid">
+    <div class="type-card c1">
+      <span class="type-icon">🏘️</span>
+      <h3>Hébergement Partagé</h3>
+      <p>Plusieurs sites web partagent les ressources d'un même serveur physique. Idéal pour les petits sites et blogs.</p>
+      <div class="badge-row">
+        <span class="badge green">Pas cher</span>
+        <span class="badge blue">Débutant</span>
+        <span class="badge red">Limité</span>
+      </div>
+    </div>
+    <div class="type-card c2">
+      <span class="type-icon">🏠</span>
+      <h3>VPS</h3>
+      <p>Serveur Privé Virtuel. Vous avez votre propre espace dédié sur un serveur partagé. Meilleure performance et flexibilité.</p>
+      <div class="badge-row">
+        <span class="badge green">Flexible</span>
+        <span class="badge blue">Intermédiaire</span>
+        <span class="badge orange">Moyen</span>
+      </div>
+    </div>
+    <div class="type-card c3">
+      <span class="type-icon">🏢</span>
+      <h3>Serveur Dédié</h3>
+      <p>Un serveur physique entièrement réservé à votre usage. Performances maximales, contrôle total.</p>
+      <div class="badge-row">
+        <span class="badge green">Puissant</span>
+        <span class="badge red">Cher</span>
+        <span class="badge purple">Expert</span>
+      </div>
+    </div>
+    <div class="type-card c4">
+      <span class="type-icon">☁️</span>
+      <h3>Cloud Hosting</h3>
+      <p>Hébergement sur un réseau de serveurs virtuels. Très scalable, vous payez selon votre consommation réelle.</p>
+      <div class="badge-row">
+        <span class="badge green">Scalable</span>
+        <span class="badge blue">Moderne</span>
+        <span class="badge purple">Flexible</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARISON TABLE -->
+  <div class="accent-line"></div>
+  <div class="section-title">Tableau Comparatif</div>
+  <p class="section-sub">Choisissez selon votre projet et votre budget</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Prix/mois</th>
+          <th>Performance</th>
+          <th>Facilité</th>
+          <th>Idéal pour</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Hébergement Partagé</td>
+          <td>1$ – 10$</td>
+          <td><span class="star">★★</span>☆☆☆</td>
+          <td><span class="check">✔ Facile</span></td>
+          <td>Blog, site vitrine</td>
+        </tr>
+        <tr>
+          <td>VPS</td>
+          <td>5$ – 50$</td>
+          <td><span class="star">★★★★</span>☆</td>
+          <td>Moyen</td>
+          <td>Startups, apps web</td>
+        </tr>
+        <tr>
+          <td>Serveur Dédié</td>
+          <td>50$ – 300$</td>
+          <td><span class="star">★★★★★</span></td>
+          <td><span class="cross">✘ Complexe</span></td>
+          <td>Grandes entreprises</td>
+        </tr>
+        <tr>
+          <td>Cloud (AWS/GCP)</td>
+          <td>Variable</td>
+          <td><span class="star">★★★★★</span></td>
+          <td>Moyen</td>
+          <td>Apps à forte croissance</td>
+        </tr>
+        <tr>
+          <td>Hébergement Statique</td>
+          <td>Gratuit – 5$</td>
+          <td><span class="star">★★★★</span>☆</td>
+          <td><span class="check">✔ Très facile</span></td>
+          <td>Sites HTML/CSS/JS</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PROVIDERS -->
+  <div class="accent-line"></div>
+  <div class="section-title">Hébergeurs Populaires</div>
+  <p class="section-sub">Les plateformes les plus utilisées dans le monde</p>
+  <div class="providers-grid">
+    <div class="provider-card">
+      <span class="provider-logo">🌊</span>
+      <h3>DigitalOcean</h3>
+      <div class="price">Dès 6$/mois</div>
+      <p>Simple, fiable, idéal pour les développeurs</p>
+    </div>
+    <div class="provider-card">
+      <span class="provider-logo">☁️</span>
+      <h3>AWS</h3>
+      <div class="price">Variable</div>
+      <p>Le leader mondial, très complet</p>
+    </div>
+    <div class="provider-card">
+      <span class="provider-logo">🔵</span>
+      <h3>OVHcloud</h3>
+      <div class="price">Dès 3$/mois</div>
+      <p>Serveurs en Europe & Afrique</p>
+    </div>
+    <div class="provider-card">
+      <span class="provider-logo">🟠</span>
+      <h3>Hostinger</h3>
+      <div class="price">Dès 1.99$/mois</div>
+      <p>Très abordable pour débuter</p>
+    </div>
+    <div class="provider-card">
+      <span class="provider-logo">▲</span>
+      <h3>Vercel</h3>
+      <div class="price">Gratuit</div>
+      <p>Parfait pour les sites statiques et React</p>
+    </div>
+    <div class="provider-card">
+      <span class="provider-logo">🐙</span>
+      <h3>GitHub Pages</h3>
+      <div class="price">Gratuit</div>
+      <p>Idéal pour portfolios et projets HTML/CSS</p>
+    </div>
+  </div>
+
+  <!-- TIPS -->
+  <div class="accent-line"></div>
+  <div class="section-title">Conseils pour Bien Choisir</div>
+  <p class="section-sub">Les critères essentiels avant de prendre une décision</p>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-num">1</div>
+      <div>
+        <h4>Évaluez vos besoins</h4>
+        <p>Un petit blog n'a pas les mêmes besoins qu'une application avec 10 000 utilisateurs.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">2</div>
+      <div>
+        <h4>Vérifiez la disponibilité</h4>
+        <p>Cherchez un uptime garanti à 99.9% minimum pour éviter les pannes.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">3</div>
+      <div>
+        <h4>Support technique</h4>
+        <p>Un bon support 24/7 est indispensable en cas de problème urgent.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">4</div>
+      <div>
+        <h4>Scalabilité</h4>
+        <p>Pouvez-vous facilement augmenter les ressources si votre trafic explose ?</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">5</div>
+      <div>
+        <h4>Localisation serveur</h4>
+        <p>Un serveur proche de vos utilisateurs = un site plus rapide à charger.</p>
+      </div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">6</div>
+      <div>
+        <h4>Sauvegardes</h4>
+        <p>Assurez-vous que l'hébergeur propose des sauvegardes automatiques régulières.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <strong>Serveurs d'Hébergement Web</strong> · Présentation réalisée pour <strong>Simplon Côte d'Ivoire</strong><br>
+  <span style="margin-top:6px;display:block;">Formation Dev Data · 2026</span>
+</footer>
+
+</body>
+</html>
